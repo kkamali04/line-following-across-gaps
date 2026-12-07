@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "cases": 12,
+  "frames": 5446,
+  "scalarComparisons": 119812,
+  "maxAbsoluteDifference": 1.4210854715202004e-14,
+  "policyActionsChecked": 3780,
+  "invalidResetCases": 8,
+  "scope": "Native C vs compiled WebAssembly; digital portability checks, not training/evaluation/physical trials or timing benchmarks"
+}

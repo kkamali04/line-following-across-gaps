@@ -1,0 +1,9 @@
+#!/bin/sh
+git diff --cached --name-only --diff-filter=ACM |
+while IFS= read -r file; do
+    size=$(git cat-file -s ":$file") || exit 1
+    if [ "$size" -gt 100000000 ]; then
+        echo "File exceeds 100 MB: $file" >&2
+        exit 1
+    fi
+done
