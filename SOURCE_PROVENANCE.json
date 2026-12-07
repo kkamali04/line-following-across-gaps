@@ -114,6 +114,54 @@
       "original_project_path": "LineFollowing/parity/vectors.c",
       "bytes": 1922,
       "sha256": "69eb79fe6d64b3eb803226e0b79461630f3317fcdac7e188e5968983e80ff6dd"
+    },
+    {
+      "path": "engine/rl/search_env.c",
+      "original_project_path": "LineFollowing/rl/search_env.c",
+      "bytes": 11709,
+      "sha256": "aecc3fcfb51463b4d2575e381530f9a5e92e6cbd2a2526dcc16ebf928ef1b057"
+    },
+    {
+      "path": "engine/rl/search_supervisor.h",
+      "original_project_path": "LineFollowing/rl/search_supervisor.h",
+      "bytes": 4462,
+      "sha256": "a741edfcf6dc932eabf238e60539b3c459633133cf5e9750aa347ed053a9216c"
+    },
+    {
+      "path": "engine/physics_v1/dynamics_v1.h",
+      "original_project_path": "LineFollowing/physics_v1/dynamics_v1.h",
+      "bytes": 677,
+      "sha256": "8d77061df01b7ca1681747ac7126de32a9ab4cba012b0522327a5fde9c3248ae"
+    },
+    {
+      "path": "engine/physics_v1/dynamics_v1.c",
+      "original_project_path": "LineFollowing/physics_v1/dynamics_v1.c",
+      "bytes": 2985,
+      "sha256": "155ce4bb1b3a288be79f50c3da3e4cdf64592fc8e8d9dacb87d509b0df18ae09"
+    },
+    {
+      "path": "engine/physics_v1/replay/replay.c",
+      "original_project_path": "LineFollowing/physics_v1/replay/replay.c",
+      "bytes": 8155,
+      "sha256": "b8168d33d71204288c49f1bdaab9de37724869297b0c9dc1aaee93aa09f3f139"
+    },
+    {
+      "path": "engine/physics_v1/replay/plant_bridge.c",
+      "original_project_path": "LineFollowing/physics_v1/replay/plant_bridge.c",
+      "bytes": 1820,
+      "sha256": "0dcb46572c33069bf9b17f3d7dbd34a37fae8d9e6a2b453ad2c3d22efbfdfbc2"
+    },
+    {
+      "path": "engine/physics_v1/replay/plant_bridge.h",
+      "original_project_path": "LineFollowing/physics_v1/replay/plant_bridge.h",
+      "bytes": 673,
+      "sha256": "f5d5817a85225feaf37abe330c623a3ed27b0caa5f8905318d634a231bec47a8"
+    },
+    {
+      "path": "engine/rl/revision_rtl/refined-policy.json",
+      "original_project_path": "LineFollowing/rl/revision-registry/revisions/d50fa77a9647713748ee08dd354bf89bb0da3bf7eb0acc78d6b82145c173b35f/policy.json",
+      "bytes": 267272,
+      "sha256": "ea05f4e43082d63d18f0907b62a3565ad456ccc10b23960fb1802cdbb19d92d3"
     }
   ]
 }

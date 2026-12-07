@@ -16,6 +16,11 @@ test: all
 	$(MAKE) -C engine test
 	python3 tests/check_sources.py
 	python3 tests/compare_native_wasm.py
+dashboard:
+	python3 tools/prepare_dashboard_ui.py
+	python3 tools/build_dashboard.py
+dashboard-test: all
+	node tests/dashboard_parity.mjs
 serve:
 	python3 -m http.server 4178 --directory web --bind 127.0.0.1
-.PHONY: all verify-sources wasm test serve
+.PHONY: all verify-sources wasm test dashboard dashboard-test serve

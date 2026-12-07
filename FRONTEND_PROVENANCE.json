@@ -1,0 +1,86 @@
+{
+  "scope": "Existing Race Engineer interface copied from localhost source; HTML only loads a separate hosting adapter, race.js only makes the car asset path relative. Styles and all original tab/view logic retained.",
+  "files": [
+    {
+      "original": "Planning/DashboardPreview/race.html",
+      "public": "web/index.html",
+      "sha256": "a49e8035927b78ce22bbaabd4d7ad8c354c21e38ea74042d73c0557c20ae1123"
+    },
+    {
+      "original": "Planning/DashboardPreview/race.css",
+      "public": "web/race.css",
+      "sha256": "cffe3c9f083d925deac07c383ba44fb6c20a003bcbe0b90806cdcf72d61868aa"
+    },
+    {
+      "original": "Planning/DashboardPreview/pages.css",
+      "public": "web/pages.css",
+      "sha256": "b171f3c85c091262575fff857c810d98cf29ce14987f85dc9d9d4c50b534fb4f"
+    },
+    {
+      "original": "Planning/DashboardPreview/pages.js",
+      "public": "web/pages.js",
+      "sha256": "39f1b5b36ee20ed8c8391f0e5014bc97600bf39be9f88ae9d99202c71ad2f911"
+    },
+    {
+      "original": "Planning/DashboardPreview/refined_trace.js",
+      "public": "web/refined_trace.js",
+      "sha256": "ff485653dcfa71303866ca8bfc116657a154fae7fec044cf580589c1722eadcf"
+    },
+    {
+      "original": "Planning/DashboardPreview/race.js",
+      "public": "web/race.js",
+      "sha256": "568c44f9ae7c3a1096a3151fac9222955fa38e22aa2c9a76a8d67f4a2d2c950e"
+    },
+    {
+      "original": "Planning/DashboardPreview/analysis_view.js",
+      "public": "web/analysis_view.js",
+      "sha256": "b03a9cf4cff85dddcb2960c0d4139f04291c1878b1db2b3aa8fdf9440503e25b"
+    },
+    {
+      "original": "Planning/DashboardPreview/analysis_view.css",
+      "public": "web/analysis_view.css",
+      "sha256": "04095ef81a0009eb37bcef0ab0f970370716b6eda46c120c7119a56e49413162"
+    },
+    {
+      "original": "Planning/DashboardPreview/sandbox.js",
+      "public": "web/sandbox.js",
+      "sha256": "a7e159bd99f2ee782092fed3998daabcd0cdf5660f76b8182c4ad9c32a39cbc9"
+    },
+    {
+      "original": "Planning/DashboardPreview/benchmarks.js",
+      "public": "web/benchmarks.js",
+      "sha256": "a665b520b28f665565061ed826dd12c339422a1a50eecb2c76c39ffc4b52a083"
+    },
+    {
+      "original": "Planning/DashboardPreview/v5_view.js",
+      "public": "web/v5_view.js",
+      "sha256": "c92e9753e77a75f435d8390b0931818f3f6ae0e6e625572ce9f3d42eaa0d19f0"
+    },
+    {
+      "original": "Planning/DashboardPreview/v5_view.css",
+      "public": "web/v5_view.css",
+      "sha256": "5b155b1bf8ff4bf7398429d102633d3407b9cc35584f36d19b9fe246d6f8c2d3"
+    },
+    {
+      "original": "Planning/DashboardPreview/v5_validation_view.js",
+      "public": "web/v5_validation_view.js",
+      "sha256": "29a85321d3096b0e20b333d1895cacb2c6a2ab112f6550e797933bdc36e27f42"
+    },
+    {
+      "original": "Planning/DashboardPreview/refined_characterization_view.css",
+      "public": "web/refined_characterization_view.css",
+      "sha256": "984f442ecae00d1e6e89ce9eec2cee8636b3770937378866bf779630c9068a36"
+    },
+    {
+      "original": "Planning/DashboardPreview/refined_characterization_view.js",
+      "public": "web/refined_characterization_view.js",
+      "sha256": "0658a3fda02538b8af9b2ab4414c35166f7bb7ba7befc8b708ba2d6c9d3072cf"
+    },
+    {
+      "original": "Planning/DashboardPreview/assets/realistic-car.png",
+      "public": "web/assets/realistic-car.png",
+      "sha256": "36a31f704ff65e0266f23cab6438835a767f78c4ae15068865d3dbab4164dd85"
+    }
+  ],
+  "recorded_evidence": "web/recorded/index.json"
+}

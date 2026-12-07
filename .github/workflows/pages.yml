@@ -22,13 +22,18 @@ jobs:
       - name: Compile native C and browser WASM; run digital parity checks
         run: |
           source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          python3 tools/prepare_dashboard_ui.py
           make wasm
+          python3 tools/build_dashboard.py
           make test
+          node tests/dashboard_parity.mjs
       - name: Upload validation evidence
         uses: actions/upload-artifact@v4
         with:
           name: native-wasm-validation
-          path: build/native_wasm_validation.json
+          path: |
+            build/native_wasm_validation.json
+            build/dashboard_validation.json
       - uses: actions/upload-pages-artifact@v4
         with:
           path: web

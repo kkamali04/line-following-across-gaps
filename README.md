@@ -1,38 +1,51 @@
-# Line Following Across Gaps
+# Line Following Across Gaps — Race Engineer
 
-**[Open the live C / WebAssembly simulation](https://kkamali04.github.io/line-following-across-gaps/)**
+**[Open the original Race Engineer dashboard](https://kkamali04.github.io/line-following-across-gaps/#run)** · [Download source ZIP](https://github.com/kkamali04/line-following-across-gaps/archive/refs/heads/main.zip)
 
-ENEB454 final project by Kian Kamali. Explore frozen learned recovery across missing tape, then inspect the source and the separate ARM-versus-FPGA performance result.
+ENEB454 final project by Kian Kamali. This publishes the existing localhost Race Engineer application: the same graphite/lime interface, car illustration, navigation, controls, telemetry and replay views. It replaces the earlier separate presentation-page design.
 
-## Try the demo
+## Use the live dashboard
 
-Choose straight, left, right or S-shaped tape. Change gap length, starting offset/heading, sensor noise or motor bias beside the animation. Select the frozen d50 Q-learning policy, model-based C scoring or straight-only baseline, then click **Run simulation**. Play/pause, scrub, replay and download the complete run data. Runs are bounded to 12 simulated seconds. No server, board, account, training job or local compiler is needed to view the built page.
+- **Run View:** replay the saved champion run, or change the conditions beside the car and choose **Run simulation**. Track shape, gap, starting offset/heading, motor bias, integer sensor noise and seed affect the next run. Untick **New seed each run** for repeatable comparisons.
+- **Controllers:** selected frozen d50 Q-learning, programmed recovery, straight-only, learned detector and original Q baseline use legacy dynamics. Experimental V3 offers frozen Q, programmed search and programmed recovery with 12/60-second horizons. Refined dynamics uses the original integrated-wheel C model with frozen d50 and 12/60-second horizons.
+- **Replay:** pause, step, reset, scrub, import and export the actual complete JSONL trace. Camera controls, seven sensors, candidate paths, wheel commands and decision evidence remain in the original interface.
+- **Signals, Benchmarks, Trials and Training:** original pages and published evidence are retained. Result/worker cards are **recorded localhost snapshots**, dated in the interface. They are not current processes or newly measured results.
+- **Analysis and training launches:** these require the local Python server. Their server-dependent launch controls are disabled explicitly on Pages; the public site never trains, starts workers, promotes a policy or controls a board. Analysis navigation and its explanatory view remain available.
 
-**The browser executes C compiled to WebAssembly.** Emscripten compiles the existing C plant, sensor geometry, motor dynamics and observation encoder. JavaScript provides controls and visualization. It does not replace the physics/controller with a cosmetic JavaScript reimplementation or fetch a pre-recorded success.
+The initial view loads the original saved right-curve 300 mm replay. Clicking Run computes a new trajectory; it is not a canned success. A failed or timed-out recovery remains a failure.
 
-The model is uncalibrated legacy simulation, not a hardware emulator. The physical DE0 A-Cute controller has a different timing/authority envelope. See [results and limitations](docs/RESULTS.md). The original ten-trial/9-of-10 proposal criterion and later 500 mm stretch goal are not satisfied by the interactive demo.
+## What actually executes
 
-## Project layout
+The unchanged C sources compile with Emscripten 3.1.64 to WebAssembly. The browser worker executes the original legacy C CLI, V3 search CLI or refined C CLI. The selected legacy d50 lane uses the unchanged C trend environment, exact 3,780-state policy and an adapter that emits the existing dashboard trace format. JavaScript supplies the original rendering/controls and hosting bridge, not replacement vehicle dynamics.
+
+GitHub Actions compiles and tests before publishing the static `web/` folder. Visitors execute precompiled C; Pages does not run Python, GCC or Quartus per visitor. No private localhost connection, account or board is needed.
+
+The model is uncalibrated simulation. Legacy/refined distinctions and task metrics remain unchanged. The physical DE0 car has its separate 10 ms firmware; legacy simulation uses 20 ms steps. Same policy identity does not establish physical transfer or an AI advantage. No new training or physical trials were performed for this publication.
+
+## Source organization
 
 ```text
-engine/src/                  original C simulator and exact fixed-point scorer
-engine/include/              frozen scorer ABI
-engine/rl/                   original C environment/encoder and frozen Q table
-engine/browser_api.c         small bounded browser/native adapter
-engine/rtl/                  project-owned FPGA scorer core (separate target)
-engine/parity/               original scorer parity testbench/vector generator
-web/                         static UI, worker and compiled engine.mjs
-tests/                       source identity, native/WASM and policy checks
-docs/RESULTS.md               measured results and scope limitations
-SOURCE_PROVENANCE.json        hashes and original project-relative source paths
-.github/workflows/            native tests, WASM build and Pages deployment
+web/                         original Race Engineer UI and browser hosting adapter
+web/recorded/                dated read-only evidence, fixtures and frozen policy
+web/*-runner.mjs             compiled original C runners
+web/dashboard-worker.mjs     worker dispatch and existing JSONL format adapter
+dashboard-source/            exact original HTML/JS before two hosting edits
+engine/src/, engine/rl/      original simulator, scorer and frozen policy
+engine/physics_v1/           original refined dynamics/replay sources
+engine/rtl/, engine/parity/  custom scorer RTL and parity sources; separate board target
+tools/                      reproducible browser builds and UI identity checks
+tests/                      source, policy, native/WASM and dashboard parity checks
+docs/RESULTS.md               measured DE10 results and physical/model limits
+SOURCE_PROVENANCE.json        byte identities for all 27 copied C/model/policy inputs
+FRONTEND_PROVENANCE.json      identities for the original 16 UI assets
+.github/workflows/pages.yml  compilation, validation and GitHub Pages deployment
 ```
 
-Original source copies remain byte-identical and are checked before builds. The older 360-state table is retained only because the unchanged environment header references it. The live adapter explicitly uses `revision_rtl/selected_table.h`: the 3,780-state d50 policy, verified against its matching policy JSON. It never trains or selects a new model.
+All original CSS and view/navigation code are retained. The two documented edits to original files are loading a separate hosting adapter from HTML and making the car-image URL relative to the project URL. `tools/prepare_dashboard_ui.py` verifies those exact transformations and unchanged remaining assets. New host capability notices identify recorded/server-only work without changing the visual design.
 
-## Build and run natively
+## Native C build
 
-Use a C99 compiler, GNU Make and Python 3 on Linux, macOS or WSL. Full native/WASM comparison also needs Node.js 18 or newer. No Python third-party packages are needed.
+Use C99/GNU Make, Python 3 and Node.js 18+ on Linux/macOS/WSL:
 
 ```sh
 git clone https://github.com/kkamali04/line-following-across-gaps.git
@@ -41,23 +54,15 @@ git config core.hooksPath .githooks
 git config pull.ff only
 git config pull.rebase false
 make
-./build/demo_cli 454 0 180 4 0 0.012 10 0
 make -C engine test
 python3 tests/check_sources.py
 ```
 
-The native adapter writes 22-field JSON arrays per state. Arguments are seed, track 0..3, gap mm, offset mm, heading degrees, motor bias, noise 0..200 and controller 0..2. The original C CLI is also available:
+`./build/demo_cli 454 0 180 4 0 0.012 10 0` writes the selected d50 model telemetry. Arguments are seed, track 0..3, gap mm, offset mm, heading degrees, motor bias, noise and controller 0..2. The original CLI remains available with `make -C engine experiments`; its `--rl` option uses the historical 360-state table. The dashboard candidate lane explicitly selects d50.
 
-```sh
-make -C engine experiments
-./engine/build/lf_sim_v2 --track left_curve --gap-mm 180 --duration-s 12
-```
+## Rebuild the public dashboard
 
-That original CLI's `--rl` option is historical 360-state behavior. For the selected d50 policy use `demo_cli` or the web adapter, not that option.
-
-## Compile the browser version
-
-Install the official [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html), version 3.1.64, then activate its environment:
+Install the official [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html), pinned to 3.1.64:
 
 ```sh
 git clone --depth 1 --branch 3.1.64 https://github.com/emscripten-core/emsdk.git
@@ -67,20 +72,18 @@ cd emsdk
 source ./emsdk_env.sh
 cd /path/to/line-following-across-gaps
 make wasm
+make dashboard
 make test
+make dashboard-test
 make serve
 ```
 
-Open http://127.0.0.1:4178. Do not double-click index.html: module workers need HTTP(S). `web/engine.mjs` contains the built WASM binary as a single-file module, so GitHub Pages only serves static files. Visitors execute the precompiled module; GitHub Actions compiles it before deployment. GitHub Pages itself does not run GCC, Python or Quartus per visitor.
+Open http://127.0.0.1:4178/#run. Use HTTP rather than double-clicking HTML, because module workers require it. This static server requires no Python packages or local application backend. `make dashboard` also builds the corresponding native CLI runners for parity checking.
 
-## Validation and deployment
+The workflow checks the same sources and UI, rebuilds all modules, runs native/WASM checks and deploys only on success. Digital checks include all frozen policy actions; the dashboard suite covers 36 directed controller/shape combinations and eight invalid requests. These verify portability, not recovery probabilities or robot performance. Integers are exact; floating telemetry allows a declared 1e-5 relative/absolute floor for the full CLI suite (including decimal formatting). Full receipts are uploaded by Actions.
 
-The workflow compiles/tests native C, installs the pinned official SDK, rebuilds WASM, checks 12 directed native/WASM traces (all four shapes/three modes), all 3,780 frozen actions and 8 invalid resets, then deploys `web/` to Pages. Floating telemetry uses a declared 1e-7 relative/absolute floor tolerance for different native/WASM math libraries; integer states/sensors/actions must match exactly. This is digital portability testing, not recovery probability or physical validation.
+## Measured FPGA result
 
-The site works offline after being downloaded/served locally, without any private local API. Public hosting contains project-owned simulation/scorer code, small frozen policy artifacts and a results summary. Vendor SDKs, course SD images, private repository history, credentials, VM disks and large run archives are not distributed here.
+At 4,096 records on the DE10, cached ARM C took **6.34852 ms** and burst FPGA transport took **59.57012 ms**. Burst improved **3.42× over the old FPGA path**, but remained **9.38× slower than cached C**. Whole-validation medians were 88.95734 ms C and 91.29411 ms FPGA. Browser playback is not a board benchmark. See [results and limits](docs/RESULTS.md).
 
-## FPGA performance
-
-On the real DE10, burst transport took 59.57012ms versus 6.34852ms cached C at 4,096 scoring records. It improved 3.42× over the old FPGA path, but remained 9.38× slower than optimized C. **No positive FPGA-over-C speedup is claimed.** Browser playback does not measure board speed. Native FPGA compilation needs the course toolchain and board integration; the custom RTL source here is not a standalone replacement for the vendor board support package.
-
-This repository is a presentation/demo and source-reproduction companion, not a claim of TA approval or submission.
+The custom scorer RTL is included for inspection. Full native FPGA reproduction needs the prescribed Ubuntu 22.04 / Quartus 22.1std course environment and vendor board integration. The site neither compiles Quartus nor programs either board. Private coursework history, course PDFs, vendor SDKs, VM disks, credentials, private videos and large run archives are not distributed.

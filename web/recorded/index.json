@@ -1,0 +1,114 @@
+{
+  "captured_at_utc": "2026-12-07T09:37:29.646552+00:00",
+  "scope": "Recorded read-only localhost dashboard evidence; no current workers or new training on Pages",
+  "routes": {
+    "/api/model": {
+      "file": "recorded/00.json",
+      "status": 200,
+      "bytes": 1951,
+      "sha256": "b3a901077b04db1bd89e1a4b6d078d3b5ba793eaddaa630b5e56d21a23954719"
+    },
+    "/api/rl-report": {
+      "file": "recorded/01.json",
+      "status": 200,
+      "bytes": 51000,
+      "sha256": "c8a4215695c9e5972e8cc06ace0d8e49a90f2318787e32400614c6e4dee0de3f"
+    },
+    "/api/experiments": {
+      "file": "recorded/02.json",
+      "status": 200,
+      "bytes": 3255,
+      "sha256": "49f7f13287bca66df7d2dc0a8aa980feaf37fd01c80e1c39bc570563193984d3"
+    },
+    "/api/benchmarks": {
+      "file": "recorded/03.json",
+      "status": 200,
+      "bytes": 227981,
+      "sha256": "bf4e6d4b248a980b6d34484ea22fadb2d19e6c6abaf1bfe8e377736d8a61bb45"
+    },
+    "/api/v3-benchmark": {
+      "file": "recorded/04.json",
+      "status": 200,
+      "bytes": 4040,
+      "sha256": "5e7f786da83e79a941aa6f73877b2f6a10d9a3986355aa3d97280ef90dcd86f7"
+    },
+    "/api/sweep": {
+      "file": "recorded/05.json",
+      "status": 200,
+      "bytes": 18665,
+      "sha256": "4f421ce7bff60319816730cd2181100badc80e5165374dd2942902f856eeb6fc"
+    },
+    "/api/sandbox": {
+      "file": "recorded/06.json",
+      "status": 200,
+      "bytes": 80077,
+      "sha256": "b61bec39619731cd18d67cf515b3773ef8af2748feec96bb0bea4b4e94d91158"
+    },
+    "/api/training": {
+      "file": "recorded/07.json",
+      "status": 200,
+      "bytes": 17,
+      "sha256": "adcdf212c7b960f5d5c4e44c1ada3fae88145572fb555bca77d879da66ec42ae"
+    },
+    "/api/v5-training": {
+      "file": "recorded/08.json",
+      "status": 200,
+      "bytes": 24856,
+      "sha256": "c6e6a4c04f6f96807f78ed4fce4cbae6e7fd5761100c156b1023dc563f4d678a"
+    },
+    "/api/v5-validation": {
+      "file": "recorded/09.json",
+      "status": 200,
+      "bytes": 4653,
+      "sha256": "f1dd477bfbab0a5432467b52ef7a5d7e5098c41fb3c1b13a876a8c04450c1816"
+    },
+    "/api/refined-characterization": {
+      "file": "recorded/10.json",
+      "status": 200,
+      "bytes": 282455,
+      "sha256": "04e7040d09700a56c902ef3ca3f06600766b7c24a3f40f8501c1c7f26987b944"
+    },
+    "/api/refined-characterization/report.json": {
+      "file": "recorded/refined-report.json",
+      "status": 200,
+      "bytes": 281406,
+      "sha256": "6529e091bdb9212773774c728a720a3b8747f553a74a1304390aedc3c35ceeee"
+    },
+    "/api/fixture/success": {
+      "file": "recorded/11.jsonl",
+      "status": 200,
+      "bytes": 442320,
+      "sha256": "b6b9858f58953badde50c4c7b0cba9ffc4a22f2df05e7af60dd4269a5b5c2aba"
+    },
+    "/api/fixture/failure": {
+      "file": "recorded/12.jsonl",
+      "status": 200,
+      "bytes": 2433086,
+      "sha256": "94801028d5e56c55102d72a1993d2a785cfb43b052d6ccf4a41910612bcdfcaf"
+    },
+    "/api/fixture/baseline": {
+      "file": "recorded/13.jsonl",
+      "status": 200,
+      "bytes": 442864,
+      "sha256": "2d90766cf5b7a3b25c55cfc5667956401cc1a2027e965df99c014ad1e78832ce"
+    },
+    "/api/fixture/trend": {
+      "file": "recorded/14.jsonl",
+      "status": 200,
+      "bytes": 177394,
+      "sha256": "0d87c1ac6de4e48b4b1b4fcd68eee9480b9a7d8d5e80c50fab97ec97c801f1b1"
+    },
+    "/api/fixture/trend-failure": {
+      "file": "recorded/15.jsonl",
+      "status": 200,
+      "bytes": 414052,
+      "sha256": "ab8561423a52d37a29fa99af74cb160a4bbd1e799f53002f079a0ae9119cb7e7"
+    },
+    "/api/fixture/continuation": {
+      "file": "recorded/16.jsonl",
+      "status": 200,
+      "bytes": 190157,
+      "sha256": "ce6030f6d731a419cbb2bea900a3c05c4450426c1c0dbf926fd94e28296dc2fe"
+    }
+  }
+}

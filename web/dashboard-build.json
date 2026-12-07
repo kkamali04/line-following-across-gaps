@@ -1,0 +1,54 @@
+{
+  "schema": "race_engineer_browser_build_v1",
+  "source_manifest_sha256": "8b892dc07050085ce4284fdf84f2db46baa1b1c8bd12a60c27a533924a634130",
+  "sources_sha256": {
+    "engine/Makefile": "c86578ccd56e258a9bc5b8fd646639ff31dd673a9b97d94985ea47143a1dec5b",
+    "engine/browser_api.c": "8b040ac0a97caf15c269bee447dcc40d8eadc33d01c2f3806f450eb22a1eec23",
+    "engine/include/scoring.h": "9dee8da332ce3038b7d9fd8e514d311e5aa6b909d14ed3171530cc9d36d5edfd",
+    "engine/ml/model.h": "eb57f33730b2c13db4eea2b47c50b17088e05142ab65a2a6b5fa0f51e07a4090",
+    "engine/parity/tb_lf_score_core.sv": "48119ed627efe79fe431276c5d74f86e75292c1cf5a823c3f48f5562e01a72b6",
+    "engine/parity/vectors.c": "69eb79fe6d64b3eb803226e0b79461630f3317fcdac7e188e5968983e80ff6dd",
+    "engine/physics_v1/dynamics_v1.c": "155ce4bb1b3a288be79f50c3da3e4cdf64592fc8e8d9dacb87d509b0df18ae09",
+    "engine/physics_v1/dynamics_v1.h": "8d77061df01b7ca1681747ac7126de32a9ab4cba012b0522327a5fde9c3248ae",
+    "engine/physics_v1/replay/plant_bridge.c": "0dcb46572c33069bf9b17f3d7dbd34a37fae8d9e6a2b453ad2c3d22efbfdfbc2",
+    "engine/physics_v1/replay/plant_bridge.h": "f5d5817a85225feaf37abe330c623a3ed27b0caa5f8905318d634a231bec47a8",
+    "engine/physics_v1/replay/replay.c": "b8168d33d71204288c49f1bdaab9de37724869297b0c9dc1aaee93aa09f3f139",
+    "engine/profiles/default.cfg": "356c30c705b81c5075b270b5112d0efdee510ff569163bfdff4c2af3b4ea2dc1",
+    "engine/rl/env.c": "f1a2cf54caa1b6e8493e21b403202b2b600946824f722e79a17a955b257d6a4a",
+    "engine/rl/policy.h": "49a16d85cc8194019fd2a51212c6f75c38de46b7ff74e8999313b224ea575df1",
+    "engine/rl/policy_table.h": "15f37b7467414528ebf063308e722d4ce85a76482274ff5a73a7f2e61d6842a4",
+    "engine/rl/revision_rtl/refined-policy.json": "ea05f4e43082d63d18f0907b62a3565ad456ccc10b23960fb1802cdbb19d92d3",
+    "engine/rl/revision_rtl/selected-policy.json": "ea05f4e43082d63d18f0907b62a3565ad456ccc10b23960fb1802cdbb19d92d3",
+    "engine/rl/revision_rtl/selected_table.h": "ebfd0e9daac622d238a108aae85ca1a5a9a116a943c96446bb95b1bc7875d147",
+    "engine/rl/search_env.c": "aecc3fcfb51463b4d2575e381530f9a5e92e6cbd2a2526dcc16ebf928ef1b057",
+    "engine/rl/search_supervisor.h": "a741edfcf6dc932eabf238e60539b3c459633133cf5e9750aa347ed053a9216c",
+    "engine/rl/trend_env.c": "f6282566de86e2e5843397c444c51ca88c2da6ea83defa9e68b944b9c8e23256",
+    "engine/rl/trend_policy.h": "0e944f26cd9235fb41e4801ce14be80997c0c9947f4fffe4fec2eb2c70aff0fe",
+    "engine/rtl/lf_score_core.v": "378463e60e862f282c90f710da09a91591f03fd67cb0d0651e56ede23791895d",
+    "engine/src/scoring.c": "ea10815c8dde47156d9dfa78c74fdedef51648c7bcdbb82a7df8bf020536729e",
+    "engine/src/simulator.c": "34bed6d1cfb6316ec59eee348d0190437b724df38571ff1a01288859bdb0c388",
+    "engine/src/simulator_v2.c": "ff946c166cc6e4fc6bcfcefdc20d4d1c1ca05cc268014f729e0a5e538ea174d7",
+    "engine/tests/test_scorer_failure.c": "4c9512868e9166f8d06f4ad0f6cc21ef6d481e8b54b34746f715f3fa42f9119a",
+    "engine/tests/test_simulator.py": "1de1ccecf15648f69fc41c669854a42127a716568cbe296342e9d6418390d0fc",
+    "build/dashboard-generated/refined_q.h": "ab7ec5f63b2818008bb02c7aedbebfad064f365a3f3cc3c3ee7722579061c095",
+    "build/dashboard-generated/search_q.h": "857f204ae4b4527413435d91d427c131384d4ddd83c228a6d6208049edd4f683"
+  },
+  "modules": {
+    "legacy": {
+      "file": "legacy-runner.mjs",
+      "sha256": "f01f8379291b06b52a86a8d1b777d3e919bc0ed9029b779516f062d041ede00e"
+    },
+    "search": {
+      "file": "search-runner.mjs",
+      "sha256": "19a094d38358159cd82ab7ce4b35a3762bbe839a731a4a98b6688c89b7bcfb88"
+    },
+    "refined": {
+      "file": "refined-runner.mjs",
+      "sha256": "a7ed94b4ce11bd953acc42b42ac454d0cd16cc5aee71a93c7d34b431baaf7334"
+    }
+  },
+  "policy_id": "d50fa77a9647713748ee08dd354bf89bb0da3bf7eb0acc78d6b82145c173b35f",
+  "policy_file_sha256": "ea05f4e43082d63d18f0907b62a3565ad456ccc10b23960fb1802cdbb19d92d3",
+  "scope": "Browser replay compilation; not ARM hardware timing or new training",
+  "manifest_id": "7304ee36fff6011e3aadd9298cc3ea4b7a3e8dc57bfbf515bb99d96678d4ca93"
+}
